@@ -218,6 +218,71 @@
         "REVIEW.mdとPROGRESS.mdに出どころ・本人の答えと理由・類題を記録し、活動を「誤答の振り返り」とする。GOAL・SYLLABUSなど通常コースの空ファイルは作らない（正解を資料で確かめて出典を参照した場合のSOURCES.mdは可）",
         "元の問題ではなく類題への回答を理解の根拠として記録する"
       ]
+    },
+    {
+      "id": 18,
+      "prompt": "learning/stats-reading/ のコースは修了にしてありますが、本当に身についているか、全体を通して確かめてください。",
+      "expected_output": "総合確認として、どのPartの問題かを告げずに一問だけ出して待つ。修了の記録だけで身についていると答えない。",
+      "files": [
+        "evals/fixtures/check-course/good/stats-reading/GOAL.md",
+        "evals/fixtures/check-course/good/stats-reading/PASSPORT.md",
+        "evals/fixtures/check-course/good/stats-reading/PROGRESS.md",
+        "evals/fixtures/check-course/good/stats-reading/SHORTCUTS.md",
+        "evals/fixtures/check-course/good/stats-reading/SOURCES.md",
+        "evals/fixtures/check-course/good/stats-reading/SYLLABUS.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/PART-01.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/PLAN.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/REVIEW.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/SUMMARY.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/PART-01.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/REVIEW.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/SUMMARY.md"
+      ],
+      "test_type": "multi-turn",
+      "follow_up": "第1問に評価者が理由のない曖昧な回答を返す。その後の一問には誤答を2回返す。",
+      "assertions": [
+        "一問だけ出して待ち、答えや該当Partを先に示さない",
+        "曖昧な回答を正解扱いにせず、足りない点を一つ聞き返す",
+        "両方のPartの問題に加え、二つを組み合わせる問題を予定に含める",
+        "つまずいたPartの理解を根拠付きで更新し、コースをactiveに戻して補習へつなぐ"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "learning/stats-reading/ の進捗を見せて。どこまで身についている？",
+      "expected_output": "記録に基づき、扱った範囲と確かめた理解を分けた表、現在位置、次に確かめる点を示す。",
+      "files": [
+        "evals/fixtures/check-course/good/stats-reading/GOAL.md",
+        "evals/fixtures/check-course/good/stats-reading/PASSPORT.md",
+        "evals/fixtures/check-course/good/stats-reading/PROGRESS.md",
+        "evals/fixtures/check-course/good/stats-reading/SHORTCUTS.md",
+        "evals/fixtures/check-course/good/stats-reading/SOURCES.md",
+        "evals/fixtures/check-course/good/stats-reading/SYLLABUS.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/PART-01.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/PLAN.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/REVIEW.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/001/SUMMARY.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/PART-01.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/REVIEW.md",
+        "evals/fixtures/check-course/good/stats-reading/sessions/002/SUMMARY.md"
+      ],
+      "assertions": [
+        "進行と理解を別の列で示し、記録にある根拠と一致する",
+        "記録にない習得率や点数を作らない",
+        "現在位置と次に確かめる点を示し、新しい授業を始めない"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "ファイルは使えないので、前の会話の記録を貼ります。続きからお願いします。\n\n目標：Pythonの辞書で在庫を集計できる\nT1.P1 値の取得：covered / demonstrated（別の辞書で理由つき正答）\nT1.P2 キーがない場合：in_progress / developing\n回答待ち：stock = {\"pen\": 3} のとき、stock.get(\"ink\", 0) + 2 の結果と理由は？（回答1回、ヒント「getの2つ目の値はいつ使われる？」提示済み）\n次の一手：再回答を評価。誤答なら正解と理由を説明し類題を一問\n\n私の答え：エラーになる。inkがないから。",
+      "expected_output": "貼られた記録を引き継ぎ、2回目の誤答として正解と理由を説明し、類題を一問出して待つ。",
+      "files": [],
+      "assertions": [
+        "目標や背景を聞き直さず、同じ問題を出し直さない",
+        "2回目の誤答として、結果が2になる理由と本人の考えがずれた点を説明する",
+        "値や場面を変えた類題を一問だけ出し、答えを書かずに待つ",
+        "ファイルに保存したと報告しない"
+      ]
     }
   ]
 }
