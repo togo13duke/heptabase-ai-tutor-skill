@@ -6,7 +6,7 @@ Heptabaseの公式スキルではありません。[AI Tutor](https://heptabase.
 
 ## このフォルダで使う
 
-スキル本体は [skills/heptabase-ai-tutor/SKILL.md](skills/heptabase-ai-tutor/SKILL.md) です。`.agents/skills/` と `.claude/skills/` から同じ本体へ相対シンボリックリンクを設定しています。
+スキル本体は [skills/heptabase-ai-tutor/SKILL.md](skills/heptabase-ai-tutor/SKILL.md) です。`.agents/skills/` と `.claude/skills/` から同じ本体へ相対シンボリックリンクを設定しています。Windowsでは、リンクを有効にせずにcloneするとただのテキストファイルになり、スキルが読み込まれません。下記の「Windowsで使う」を参照してください。
 
 このフォルダで新しいCodex / Claude Codeのセッションを開いて使います。検出されなければ再起動するか、下記の個人用インストールを利用してください。
 
@@ -58,6 +58,34 @@ fi
 ```
 
 コピー版は元ファイルの変更に自動追従しません。プロジェクト用と個人用の両方に同名を置くと重複・優先順位の影響があるため、通常はどちらか一方を使ってください。導入先は [Codex公式資料](https://learn.chatgpt.com/docs/build-skills) と [Claude Code公式資料](https://code.claude.com/docs/en/skills) を参照しています。
+
+### Windowsで使う
+
+以下はPowerShellで実行します。方法は二つあります。
+
+このフォルダでそのまま使うなら、シンボリックリンクを有効にしてcloneします。Windowsの開発者モードを有効にするか、管理者として実行する必要があります。権限がないと `unable to create symlink` と表示され、ファイルの展開に失敗します。
+
+```powershell
+git clone -c core.symlinks=true https://github.com/togo13duke/heptabase-ai-tutor-skill.git
+```
+
+リンクを使わないなら、通常どおりcloneしたディレクトリから個人用のスキルフォルダにコピーします。既に同名のものがあれば上書きしません。以下はClaude Code用です。Codexでは `.claude` を `.agents` に置き換えてください。
+
+```powershell
+$dest = "$HOME\.claude\skills\heptabase-ai-tutor"
+New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+if (Test-Path $dest) {
+  '同名スキルがあるためコピーしませんでした。'
+} else {
+  Copy-Item -Recurse skills\heptabase-ai-tutor $dest
+}
+```
+
+元ファイルの変更に追従させたい場合は、`Copy-Item` の行を次のジャンクション作成に置き換えます。管理者権限は不要です。cloneしたフォルダを移動・削除するとリンクが切れます。
+
+```powershell
+New-Item -ItemType Junction -Path $dest -Target (Resolve-Path skills\heptabase-ai-tutor).Path
+```
 
 ## できること
 
@@ -146,7 +174,7 @@ NotebookLM MCPの「統計入門」ノートブックを使って、1回15分で
 
 現在地チェック・理解度テスト・誤答の振り返りだけなら `REVIEW.md` と `PROGRESS.md`、カード作成だけなら `FLASHCARDS.md` と `PROGRESS.md` で始められます。シラバスなしでも再開できます。回答を添えて再開すると、前回のヒントや回答回数を引き継いで評価します。
 
-保存後、Pythonが使える環境ではスキルが記録を自己点検します。手動でも実行できます（Python 3.8以上、標準ライブラリのみ）。
+保存後、Pythonが使える環境ではスキルが記録を自己点検します。手動でも実行できます（Python 3.8以上、標準ライブラリのみ）。`python3` が使えなければ `python`、Windowsでは `py -3` に置き換えてください。
 
 ```sh
 python3 skills/heptabase-ai-tutor/scripts/check_course.py learning

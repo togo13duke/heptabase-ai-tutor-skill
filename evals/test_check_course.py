@@ -4,6 +4,7 @@
 """
 
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
@@ -160,6 +161,15 @@ class MarkdownAndCLI(unittest.TestCase):
             [sys.executable, str(Path(check_course.__file__)), *map(str, args)],
             capture_output=True, text=True)
 
+    def test_cli_unencodable_output_does_not_crash(self):
+        self.write_progress("出力は？", phase="😀")
+        result = subprocess.run(
+            [sys.executable, str(Path(check_course.__file__)), str(self.course)],
+            capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp932"})
+        self.assertNotIn(b"Traceback", result.stderr)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(rb"\U0001f600", result.stdout)
+
     def test_missing_path_cannot_succeed(self):
         for paths in ((self.course / "missing",), (self.course, self.course / "missing")):
             with self.subTest(paths=paths):
@@ -220,6 +230,14 @@ class BrokenCourse(unittest.TestCase):
         self.assertFound("エラー", "FLASHCARDS.md", 4, "分類「用語」")
         self.assertFound("注意", "FLASHCARDS.md", 5, "はい／いいえ")
         self.assertFound("注意", "GOAL.md", 1, "山括弧")
+
+    def test_crlf_records_give_the_same_result(self):
+        with tempfile.TemporaryDirectory() as temp:
+            course = Path(temp) / "course"
+            shutil.copytree(FIXTURES / "broken/broken-course", course)
+            for path in course.rglob("*.md"):
+                path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            self.assertEqual(check_course.check_course(course), self.items)
 
     def test_no_unexpected_errors(self):
         errors = [i for i in self.items if i[0] == "エラー"]

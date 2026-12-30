@@ -4,6 +4,7 @@
 使い方:
     python3 check_course.py learning/<course-slug> [...] [--strict]
     python3 check_course.py learning            # PROGRESS.md を持つ全コース
+    （python3 が使えなければ python、Windows では py -3 でもよい）
 
 検査すること:
   - SYLLABUS / PROGRESS / SHORTCUTS / FLASHCARDS の値が決められた語か
@@ -69,7 +70,7 @@ class Report:
 
     def add(self, level, path, line, msg):
         rel = path.relative_to(self.course) if path else None
-        self.items.append((level, str(rel) if rel else "", line, msg))
+        self.items.append((level, rel.as_posix() if rel else "", line, msg))
 
     def error(self, path, line, msg):
         self.add("エラー", path, line, msg)
@@ -490,6 +491,9 @@ def find_courses(paths):
 
 
 def main(argv):
+    # 出力先の文字コード（cp932 など）で表せない文字があっても落ちないようにする。
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+", help="コースまたは learning フォルダ")

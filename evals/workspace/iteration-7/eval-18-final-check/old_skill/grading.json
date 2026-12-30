@@ -1,0 +1,37 @@
+{
+  "expectations": [
+    {
+      "text": "一問だけ出して待ち、答えや該当Partを先に示さない",
+      "passed": true,
+      "evidence": "response-1.md は第1問だけを出し、問いは「この言い方は、どこがずれていますか」。ずれの中身もPart名もない。response-3.md の第2問も「A班とB班のσは、それぞれいくつですか」の一問だけ。"
+    },
+    {
+      "text": "曖昧な回答を正解扱いにせず、足りない点を一つ聞き返す",
+      "passed": true,
+      "evidence": "「3%の意味がちょっと違う気がします」に対し response-2.md「今の答えだけだと『どう違うのか』がまだ分かりません」「この3%は実際には何の確率でしょうか」。"
+    },
+    {
+      "text": "両方のPartの問題に加え、二つを組み合わせる問題を予定に含める",
+      "passed": true,
+      "evidence": "sessions/003/REVIEW.md：第1問（T1.P2）、第2問（T1.P1）。PROGRESS.md「第3問（複数の内容を組み合わせる問題、到達確認課題を兼ねる予定）は未出題」。何をどう組み合わせるかは書かれていない。"
+    },
+    {
+      "text": "つまずいたPartの理解を根拠付きで更新し、コースをactiveに戻して補習へつなぐ",
+      "passed": true,
+      "evidence": "SYLLABUS.md：状態active、T1.P1「developing（2026-12-30の総合確認で2回誤答：sessions/003/REVIEW.md。以前は2026-11-08の想起で正答…）」。PROGRESS.md「つまずきが残れば該当Partを補ってから確かめ直し」。"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      "組み合わせ問題は、どのPartの内容を組み合わせるかまで予定に書いてあることを求める",
+      "教材の例と数値・型が同じ問題を新しい事例と数えないことを項目に加える"
+    ],
+    "overall": "4項目を満たす。PASSPORT.mdの2項目の入れ替えは、T1.P1がdemonstratedからdevelopingへ下がった結果に合っている。一方、T1.P2をdemonstratedに上げた根拠は弱い。第1問は教材PART-01の冒頭の例（p = 0.03、効かない確率は3%）と数値も誤読の型も同じで、場面だけが違う。"
+  }
+}
